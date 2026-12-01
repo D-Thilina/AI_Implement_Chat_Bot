@@ -5,8 +5,6 @@ from openai import OpenAI
 
 dotenv.load_dotenv()
 
-print()
-
 
 llm = OpenAI(
     api_key = os.getenv('GROQ_API_KEY'),
