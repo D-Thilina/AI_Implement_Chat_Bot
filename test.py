@@ -9,16 +9,29 @@ llm = ai(
     base_url='https://api.groq.com/openai/v1'
 )
 
+# globle variable
+total_tokens = 0
+
 def bot(conversation :list)-> list:
+
+        global total_tokens
+        
         response  = llm.chat.completions.create(
              model='openai/gpt-oss-120b',
              messages=conversation
         )
+
+        total_tokens += response.usage.total_tokens
         return [response.choices[0].message.role, response.choices[0].message.content]
 
 def chat():
 
-      conversation = []
+      conversation = [{
+            'role': 'system',
+            'content' : '''
+                        your name is "Rose" first explain little bit about
+            '''
+      }]
       
       while True:
              print('\n USER ::::')
@@ -47,14 +60,14 @@ def chat():
 
              print('\n Assistent ::::')
              print(content[1])
+
+             print
      
 
 #main function
 def main()-> None:
       chat()
-
-    
-    
+      print(f'\n***Consumed Tokens : {total_tokens} ***')
 
 if __name__ == '__main__':
     main()
