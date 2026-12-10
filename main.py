@@ -6,7 +6,7 @@ def main()-> None:
       chat_bot = cb.ChatBot()
       
       chat_bot.chat()
-      print(f'\n***Consumed Tokens : {chat_bot.total_tokens} ***')
+      chat_bot.report()
 
 if __name__ == '__main__':
     main()

@@ -56,3 +56,14 @@ class ChatBot:
 
             print('\n Assistent ::::')
             print(content[1])
+      
+      def report(self):
+
+           print('\n\t\t************ REPORT **************')
+           for message in self.conversation:
+               if(message.get('role') == 'system'):
+                    continue
+               print(message)
+           print(f'\n***Consumed Tokens : {self.total_tokens} ***')
+           
+           
