@@ -10,7 +10,12 @@ class ChatBot:
                   api_key=os.getenv('GROQ_API_KEY'),
                   base_url='https://api.groq.com/openai/v1'
                   )
+
+            self.input_token_cost = 0.02
+            self.output_token_cost = 0.05
             
+            self.input_tokens = 0
+            self.output_tokens = 0
             self.total_tokens = 0
 
             #System Rules
@@ -25,7 +30,12 @@ class ChatBot:
                 model='openai/gpt-oss-120b',
                 messages=conversation
                 )
+
+            # Tokens getting
+            self.input_tokens += response.usage.prompt_tokens
+            self.output_tokens += response.usage.completion_tokens 
             self.total_tokens += response.usage.total_tokens
+
             return [response.choices[0].message.role, response.choices[0].message.content]
 
       def chat(self):
@@ -65,5 +75,10 @@ class ChatBot:
                     continue
                print(message)
            print(f'\n***Consumed Tokens : {self.total_tokens} ***')
+           print('\n\t\t************ COST **************')
+           print('\t\ttoken \t Cost')
+           print('Input Token : \t', self.input_tokens, '\t', self.input_tokens*self.input_token_cost)
+           print('Output Token : \t', self.output_tokens, '\t', self.output_tokens*self.output_token_cost)
+           print('Total :\t\t\t', (self.input_tokens*self.input_token_cost) + (self.output_tokens*self.output_token_cost) )
            
            
